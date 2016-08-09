@@ -4,6 +4,7 @@
 * DbDataView conditional joins (possibility to generate JOIN only if needed by query)
 * Async methods for DbDataAdapter
 * DbDataAdapter<T> for POCO models that reuses DbCommands for superior performance.
+* RecordSet for loading many records with DbDataAdapter.Select in efficient way (thousands and more)  
 
 If you interested in one of the features above, please add an issue.
 
