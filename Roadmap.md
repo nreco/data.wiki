@@ -1,12 +1,15 @@
 # NReco.Data Roadmap
 
 ## Possible-to-implement features
-* DbDataView conditional joins (possibility to generate JOIN only if needed by query)
-* Async methods for DbDataAdapter
-* DbDataAdapter<T> for POCO models that reuses DbCommands for superior performance.
-* RecordSet for loading many records with DbDataAdapter.Select in efficient way (thousands and more)  
+See [issues list](https://github.com/nreco/data/issues) for features/enhancements that may be implemented in the future. 
 
-If you interested in one of the features above, please add an issue.
+If you interested in a new feature please add an issue to discuss it.
+
+## 1.0.0-alpha4 new features (2016-Aug-15)
+* DbDataAdapter Insert/Update signature changed to accept `IDictionary<string,object>`
+* a lot of internal changes required for RecordSet support
+* introduced RecordSet structure (lightweight alternative to DataTable for .NET Core) 
+* implemented efficient `DbDataAdapter.Select().ToRecordSet()` and `DbDataAdapter.Update(RecordSet)` 
 
 ## 1.0.0-alpha3 new features (2016-Jul-20)
 * DbBatchCommandGenerator: generate SQL statements in a batch (one DbCommand for several statements)
