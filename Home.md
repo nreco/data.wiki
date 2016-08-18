@@ -8,7 +8,8 @@ Despite of the fact that NReco.Data can handle POCO models, it doesn't pretend t
 On the contrary, the power of NReco.Data is in the schema-less, dynamic data access and performance-critical operations:
 
 * Query structure provides abstract way to compose DB queries and conditions
-* DbBatchCommandBuilder can produce multiple SELECT/INSERT/UPDATE/DELETE statements into one DbCommand.
+* DbCommandBuilder generates parametrized SQL statements, supports concept of dataviews (custom SELECT text accessible like a real table)
+* DbBatchCommandBuilder can produce multiple SELECT/INSERT/UPDATE/DELETE statements as one DbCommand (batch inserts/updates, multiple result sets).
 * RecordSet is an efficient replacement for DataTable/DataRow. Multiple record sets may be loaded into several RecordSets.
 * RecordSetReader may be used with SqlBulkCopy.WriteToServer to copy many in-memory records to SQL Server
 
