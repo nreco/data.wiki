@@ -9,6 +9,6 @@ On the contrary, the power of NReco.Data is in the schema-less, dynamic data acc
 
 * Query structure provides abstract way to compose DB queries and conditions
 * DbBatchCommandBuilder can produce multiple SELECT/INSERT/UPDATE/DELETE statements into one DbCommand.
-* RecordSet is an efficient replacement for DataTable/DataRow (not available in .NET Core). Multiple record sets may be loaded into several RecordSets.
+* RecordSet is an efficient replacement for DataTable/DataRow. Multiple record sets may be loaded into several RecordSets.
 * RecordSetReader may be used with SqlBulkCopy.WriteToServer to copy many in-memory records to SQL Server
 
