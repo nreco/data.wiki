@@ -1,4 +1,6 @@
-[Query class](https://github.com/nreco/data/blob/master/src/NReco.Data/Query/Query.cs) represents abstract data query to database. Main elements are:
+[Query class](https://github.com/nreco/data/blob/master/src/NReco.Data/Query/Query.cs) represents abstract data query to database. It provides database agnostic way to compose dynamic schema-less queries from C# code.
+
+Main Query elements are:
 * Query.Table (represents target table)
 * Query.Condition (tree structure that represents query conditions)
 * Query.Fields (list of columns to select)
