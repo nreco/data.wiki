@@ -1,4 +1,39 @@
 Relex stands for 'relational expression'. This is compact string representation of abstract [Query](https://github.com/nreco/data/wiki/Query) structure. Relex'es are useful when some data query (possibly user-configured) should be saved in database or passed as a parameter for REST API. 
+## relex examples
+load record by 'Id':
+```
+Users(Id="5":int)[*]
+```
+**in** and explicit list of columns:
+```
+Users(Id in "2,65,98":int[])[Id,Name]
+```
+**and/or** and order by:
+```
+Users(AddedDate > "2011-Jan-01":datetime and (Expired = "true":boolean or Balance<"0":decimal) )[*;id desc] 
+```
+**subquery** and table alias:
+```
+Users( CompanyId in Companies.c(c.Id="5":int)[c.Id] )[*]
+```
+**variables** and **is null**:
+```
+Users( Expired="expired":var or Expired=null )[*]
+```
+
+## how to parse relex
+```
+var relex = @"Employees(BirthDate>""1960-01-01"":datetime)[Name,BirthDate]"
+var relexParser = new NReco.Data.Relex.RelexParser();
+Query q = relexParser.Parse(relex);
+```
+
+## how to build relex by Query
+```
+var q = new Query("Users", (QField)"Id"==new QConst(5) );
+var relexBuilder = new NReco.Data.Relex.RelexBuilder();
+var relexStr = relexBuilder.BuildRelex(q);
+```
 
 ## relex syntax (BNF)
 ```
