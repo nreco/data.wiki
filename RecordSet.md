@@ -1,5 +1,6 @@
 RecordSet model concept is very similar to DataTable/DataRow from full .NET Framework: this is in-memory representation of data rows. This structure is very lightweight (in comparing to DataTable) and can be used with large results (many thousands of rows). 
 
+## Load query results to RecordSet
 RecordSet can be populated from a select query:
 ```
 DbDataAdapter dbAdapter; // lets assume that we have configured DbDataAdapter
@@ -13,6 +14,8 @@ foreach (var column in userRS.Columns) {
 	Console.WriteLine($"Column: {column.Name} Type: {column.DataType}");
 }
 ```
+
+## Create and populate RecordSet 
 Empty RecordSet may be created programmatically:
 ```
 var newRS = new RecordSet( new[] {
@@ -31,4 +34,32 @@ newRow["name"] = "Gomer Simpson"; // 'Modified' flag is added to the newRow.Stat
 dbAdapter.Update("Users", newRS); // adapter updates newRow and it again becomes 'Unchanged'
 newRow.Delete(); // newRow.State becomes 'Deleted'
 dbAdapter.Update("Users", newRS); // adapter deletes newRow
+```
+
+## DbDataReader implementation for RecordSet
+It is possible to get data reader (DbDataReader / IDataReader) for any RecordSet:
+```
+RecordSet rs;
+var rsReader = new RecordSetReader(rs);
+```
+
+## Use RecordSet as Table-Valued Parameter for SQL Server stored procedure
+In full .NET Framework TVP (table-valued parameters) are usually passed as DataTable; it is missed in .NET Core, but you can use RecordSet for the same purposes (EF Core example):
+```
+DbSet<MyModel> dbSet;
+
+var tvpArgValue = new RecordSet(
+    new[] {
+        new RecordSet.Column("id", typeof(int)),
+        new RecordSet.Column("name", typeof(string)),
+    }
+);
+tvpArgValue .Add(new[] { 1, "Test" });
+var tvpParam = new SqlParameter(nameof(tvpArgValue), SqlDbType.Structured) {
+  Direction = ParameterDirection.Input,
+  TypeName = "dbo.TvpArgTableType",
+  Value = new RecordSetReader( tvpArgValue )
+};
+
+var res = dbSet.FromSql($"EXEC dbo.SomeStoredProc @{nameof(tvpArgValue)}", tvpParam );
 ```
