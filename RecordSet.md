@@ -35,6 +35,13 @@ dbAdapter.Update("Users", newRS); // adapter updates newRow and it again becomes
 newRow.Delete(); // newRow.State becomes 'Deleted'
 dbAdapter.Update("Users", newRS); // adapter deletes newRow
 ```
+Also it is possible to create RecordSet by annotated POCO model:
+```
+Person p;  // Person is a model annotated with System.ComponentModel.DataAnnotations attributes
+var emptyRS = RecordSet.FromModel<Person>(); // infer schema from Person properties
+var oneRowRS = RecordSet.FromModel(p, RecordSet.RowState.Unchanged); // infer schema + import as row
+var manyRowsRS = RecordSet.FromModel( new[] { p } ); // infer schema + import rows from sequence
+```
 
 ## DbDataReader implementation for RecordSet
 It is possible to get data reader (DbDataReader / IDataReader) for any RecordSet:
@@ -55,6 +62,8 @@ var tvpArgValue = new RecordSet(
     }
 );
 tvpArgValue .Add(new[] { 1, "Test" });
+// as alternative you can use RecordSet.FromModel
+
 var tvpParam = new SqlParameter(nameof(tvpArgValue), SqlDbType.Structured) {
   Direction = ParameterDirection.Input,
   TypeName = "dbo.TvpArgTableType",
