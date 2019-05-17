@@ -51,7 +51,7 @@ var relexStr = relexBuilder.BuildRelex(q);
 <group_type> ::= " or " | " and " | "&&" | "||";
 <condition> ::= <condition_operand><condition_type><condition_operand>;
 <condition_operand> ::= <Relex> | <constant> | <field_name> | "null";
-<condition_type> ::= "=" | "==" | "!=" | "<>" | ">=" | "<=" | " in " | " !in ";
+<condition_type> ::= "=" | "==" | "!=" | "<>" | ">=" | "<=" | " in " | " !in " | " like ";
 <constant> ::= "\"{<const_char>}\"" [":"<const_type>];
 <const_type> ::= <const_simple_type> ["[]"];
 <const_simple_type> ::=  "int32" | "int64" | "boolean" | "string" | "datetime" | "decimal" | "double" | "var" | "sql";
