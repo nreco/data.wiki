@@ -22,5 +22,5 @@ dbAdapter.ApplyOffset = true; // skip first N rows by cursor move
 ## MySql, PostgreSql, Sqlite
 ```
 dbCmdBuilder.SelectTemplate = "SELECT @columns FROM @table@where[ WHERE {0}]@orderby[ ORDER BY {0}] @recordcount[LIMIT {0}] @recordoffset[OFFSET {0}]";
-dbAdapter.ApplyOffset = true; // skip first N rows by cursor move
+dbAdapter.ApplyOffset = false;
 ```
